@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Admin Login | CampusDesk</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="login-layout">
+      <section class="login-intro" aria-label="Student management portal">
+        <a class="brand" href="/" aria-label="CampusDesk home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CampusDesk</span>
+        </a>
+
+        <div class="intro-copy">
+          <p class="eyebrow">STUDENT MANAGEMENT SYSTEM</p>
+          <h1>Make every student's progress <span>count.</span></h1>
+          <p class="intro-description">
+            A clear, secure place to manage student records and academic progress.
+          </p>
+        </div>
+
+        <p class="intro-footer">A smarter way to support student success.</p>
+      </section>
+
+      <section class="login-panel" aria-labelledby="login-heading">
+        <div class="login-card">
+          <div class="mobile-brand brand">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span>CampusDesk</span>
+          </div>
+          <div class="login-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 5 6v5c0 4.6 2.9 8.7 7 10 4.1-1.3 7-5.4 7-10V6l-7-3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <p class="eyebrow">ADMIN PORTAL</p>
+          <h2 id="login-heading">Welcome back</h2>
+          <p class="card-description">Sign in with your administrator account.</p>
+
+          <form id="login-form">
+            <label for="username">Admin email or username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="Enter your admin email or username"
+              required
+            />
+
+            <div class="password-label">
+              <label for="password">Password</label>
+            </div>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            <button id="submit-button" class="login-button" type="submit">
+              <span>Sign in</span>
+              <span aria-hidden="true">&gt;</span>
+            </button>
+          </form>
+
+          <p class="admin-account-note">
+            Admin accounts are set up by the system administrator.
+          </p>
+
+          <div id="signed-in-panel" class="signed-in-panel" hidden>
+            <p>You are signed in as <strong id="signed-in-username"></strong>.</p>
+            <p class="next-step-note">Manage student marks and attendance from the academic records page.</p>
+            <a class="admin-records-link" href="/admin/records">Open academic records</a>
+            <button id="logout-button" class="secondary-button" type="button">Sign out</button>
+          </div>
+
+          <p class="security-note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="4" y="8.5" width="12" height="9" rx="2" />
+              <path d="M7 8.5V6a3 3 0 0 1 6 0v2.5" />
+            </svg>
+            Your session is protected with secure authentication.
+          </p>
+        </div>
+        <p class="copyright">CampusDesk - Student Management System</p>
+      </section>
+    </main>
+  </body>
+</html>

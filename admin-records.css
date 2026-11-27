@@ -1,0 +1,276 @@
+.admin-records-page {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fb;
+  color: #17233c;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.admin-records-page *,
+.admin-records-page *::before,
+.admin-records-page *::after {
+  box-sizing: border-box;
+}
+
+.admin-records-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - 40px, 1100px);
+  margin: 0 auto;
+  padding: 20px 0;
+  border-bottom: 1px solid #e8ecf3;
+}
+
+.admin-records-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #17233c;
+  font-size: 18px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.admin-records-brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #e1e6f4;
+  border-radius: 11px;
+  background: #eef1ff;
+  color: #4667e8;
+}
+
+.admin-logout-button,
+.admin-primary-button {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #4667e8;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.admin-logout-button {
+  background: #edf0f7;
+  color: #35425b;
+}
+
+.admin-records-main {
+  width: min(100% - 40px, 1100px);
+  margin: 32px auto 60px;
+}
+
+.admin-records-intro {
+  margin-bottom: 24px;
+}
+
+.admin-eyebrow {
+  margin: 0 0 9px;
+  color: #4667e8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.admin-records-intro h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -0.9px;
+}
+
+.admin-records-intro > p:last-child,
+.admin-help {
+  color: #78849b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-records-card,
+.selected-student-card {
+  padding: clamp(22px, 4vw, 32px);
+  border: 1px solid #e9edf4;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(27, 44, 80, 0.05);
+}
+
+.admin-records-card h2,
+.selected-student-card h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.student-picker-grid,
+.admin-records-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.student-picker-grid {
+  margin-top: 20px;
+}
+
+.student-picker label,
+.admin-records-card form label {
+  display: block;
+  margin: 0 0 7px;
+  color: #35425b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.student-picker input,
+.student-picker select,
+.admin-records-card form input,
+.admin-records-card form select {
+  width: 100%;
+  min-height: 43px;
+  margin-bottom: 15px;
+  padding: 9px 11px;
+  border: 1px solid #dfe4ed;
+  border-radius: 8px;
+  outline: 0;
+  background: #fff;
+  color: #17233c;
+  font: inherit;
+  font-size: 13px;
+}
+
+.student-picker input:focus,
+.student-picker select:focus,
+.admin-records-card form input:focus,
+.admin-records-card form select:focus {
+  border-color: #4667e8;
+  box-shadow: 0 0 0 3px rgba(70, 103, 232, 0.12);
+}
+
+.admin-status {
+  min-height: 18px;
+  margin: 0;
+  color: #b42332;
+  font-size: 12px;
+}
+
+.admin-status.success {
+  color: #147a4a;
+}
+
+.selected-student-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.selected-student-card > p {
+  margin: 0 0 0 auto;
+  color: #78849b;
+  font-size: 12px;
+}
+
+.admin-student-id {
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: #eef1ff;
+  color: #3453ce;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-help {
+  margin: 8px 0 20px;
+  font-size: 12px;
+}
+
+.admin-records-card form {
+  margin-top: 20px;
+}
+
+.admin-number-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-primary-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.admin-primary-button:hover {
+  background: #3453ce;
+}
+
+.stored-records {
+  margin-top: 18px;
+}
+
+.stored-records h3 {
+  margin: 22px 0 10px;
+  color: #35425b;
+  font-size: 14px;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 11px 9px;
+  border-bottom: 1px solid #edf0f5;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  color: #78849b;
+  font-size: 11px;
+}
+
+.admin-table td {
+  color: #273550;
+}
+
+.admin-empty {
+  color: #929caf;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .admin-records-main,
+  .admin-records-header {
+    width: calc(100% - 28px);
+  }
+
+  .admin-records-grid,
+  .student-picker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-student-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .selected-student-card > p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Student Registration | CampusDesk</title>
+    <link rel="stylesheet" href="/student-registration.css" />
+    <script src="/student-registration.js" defer></script>
+  </head>
+  <body class="registration-page">
+    <main class="registration-shell">
+      <header class="registration-header">
+        <a class="registration-brand" href="/" aria-label="CampusDesk home">
+          <span class="registration-brand-mark" aria-hidden="true">C</span>
+          <span>CampusDesk</span>
+        </a>
+        <a class="back-link" href="/students/login">Already registered? Sign in</a>
+      </header>
+
+      <section class="registration-card" aria-labelledby="registration-heading">
+        <div class="registration-heading">
+          <p class="registration-eyebrow">STUDENT ENROLLMENT</p>
+          <h1 id="registration-heading">Create your student record</h1>
+          <p>
+            Enter your details below. Your student ID will be generated after
+            registration.
+          </p>
+        </div>
+
+        <form id="student-registration-form">
+          <fieldset>
+            <legend>Personal details</legend>
+            <div class="registration-grid">
+              <div class="field-group field-wide">
+                <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+                <input
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  pattern="[0-9+\(\)\- ]{7,20}"
+                  title="Use 7 to 20 digits, spaces, or + ( ) - characters."
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="date-of-birth">Date of birth <span aria-hidden="true">*</span></label>
+                <input id="date-of-birth" name="dateOfBirth" type="date" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Set up student sign-in</legend>
+            <div class="registration-grid">
+              <div class="field-group">
+                <label for="password">Create password <span aria-hidden="true">*</span></label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="10"
+                  maxlength="128"
+                  required
+                />
+                <small class="field-hint">Use at least 10 characters.</small>
+              </div>
+              <div class="field-group">
+                <label for="confirm-password">Confirm password <span aria-hidden="true">*</span></label>
+                <input
+                  id="confirm-password"
+                  name="passwordConfirm"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="10"
+                  maxlength="128"
+                  required
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Academic details</legend>
+            <div class="registration-grid">
+              <div class="field-group">
+                <label for="course">Course / program <span aria-hidden="true">*</span></label>
+                <input
+                  id="course"
+                  name="course"
+                  type="text"
+                  placeholder="For example, BCA"
+                  maxlength="100"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label for="semester">Current semester <span aria-hidden="true">*</span></label>
+                <select id="semester" name="semester" required>
+                  <option value="">Select semester</option>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                  <option value="9">Semester 9</option>
+                  <option value="10">Semester 10</option>
+                  <option value="11">Semester 11</option>
+                  <option value="12">Semester 12</option>
+                </select>
+              </div>
+              <div class="field-group field-wide">
+                <label for="address">Address <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="address"
+                  name="address"
+                  rows="3"
+                  maxlength="300"
+                  autocomplete="street-address"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <p id="registration-message" class="registration-message" role="status" aria-live="polite"></p>
+          <button id="register-button" class="register-button" type="submit">
+            <span>Create student record</span>
+            <span aria-hidden="true">&gt;</span>
+          </button>
+          <p class="privacy-note">Your email and password create your student sign-in. Your password is stored securely.</p>
+        </form>
+
+        <section id="registration-success" class="registration-success" aria-live="polite" hidden>
+          <span class="success-mark" aria-hidden="true">✓</span>
+          <h2>Registration complete</h2>
+          <p id="success-message"></p>
+          <p class="student-id-display">
+            Student ID: <strong id="generated-student-id"></strong>
+          </p>
+          <p><a class="success-login-link" href="/students/login">Sign in to your student profile</a></p>
+          <button id="register-another-button" class="register-button" type="button">
+            Register another student
+          </button>
+        </section>
+      </section>
+
+      <footer class="registration-footer">CampusDesk - Student Management System</footer>
+    </main>
+  </body>
+</html>

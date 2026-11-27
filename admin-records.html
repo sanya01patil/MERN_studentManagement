@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Academic Records | CampusDesk</title>
+    <link rel="stylesheet" href="/admin-records.css" />
+    <script src="/admin-records.js" defer></script>
+  </head>
+  <body class="admin-records-page">
+    <header class="admin-records-header">
+      <a class="admin-records-brand" href="/" aria-label="CampusDesk home">
+        <span class="admin-records-brand-mark" aria-hidden="true">C</span>
+        <span>CampusDesk</span>
+      </a>
+      <button id="admin-logout-button" class="admin-logout-button" type="button">
+        Sign out
+      </button>
+    </header>
+
+    <main class="admin-records-main">
+      <section class="admin-records-intro">
+        <p class="admin-eyebrow">ADMINISTRATION</p>
+        <h1>Marks &amp; attendance</h1>
+        <p>Find a student and maintain their academic assessment records.</p>
+      </section>
+
+      <section class="admin-records-card student-picker" aria-labelledby="student-picker-heading">
+        <h2 id="student-picker-heading">Choose a student</h2>
+        <div class="student-picker-grid">
+          <div>
+            <label for="student-search">Search by name, email, or student ID</label>
+            <input id="student-search" type="search" autocomplete="off" />
+          </div>
+          <div>
+            <label for="admin-student-select">Student</label>
+            <select id="admin-student-select">
+              <option value="">Loading students...</option>
+            </select>
+          </div>
+        </div>
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="records-panel" hidden>
+        <section class="selected-student-card">
+          <div>
+            <p class="admin-eyebrow">SELECTED STUDENT</p>
+            <h2 id="selected-student-name"></h2>
+          </div>
+          <span id="selected-student-id" class="admin-student-id"></span>
+          <p id="selected-student-course"></p>
+        </section>
+
+        <div class="admin-records-grid">
+          <section class="admin-records-card" aria-labelledby="marks-form-heading">
+            <p class="admin-eyebrow">ASSESSMENT</p>
+            <h2 id="marks-form-heading">Add or update marks</h2>
+            <p class="admin-help">Saving the same subject, exam, and semester updates that result.</p>
+            <form id="marks-form">
+              <label for="marks-subject">Subject</label>
+              <input id="marks-subject" name="subject" maxlength="100" required />
+              <label for="marks-semester">Semester</label>
+              <select id="marks-semester" name="semester" required>
+                <option value="">Select semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+                <option value="9">Semester 9</option>
+                <option value="10">Semester 10</option>
+                <option value="11">Semester 11</option>
+                <option value="12">Semester 12</option>
+              </select>
+              <label for="marks-exam">Exam / assessment</label>
+              <input id="marks-exam" name="exam" maxlength="100" placeholder="For example, Internal 1" required />
+              <div class="admin-number-grid">
+                <div>
+                  <label for="marks-obtained">Marks obtained</label>
+                  <input id="marks-obtained" name="marksObtained" type="number" min="0" max="1000" step="0.01" required />
+                </div>
+                <div>
+                  <label for="maximum-marks">Maximum marks</label>
+                  <input id="maximum-marks" name="maximumMarks" type="number" min="1" max="1000" step="0.01" value="100" required />
+                </div>
+              </div>
+              <button class="admin-primary-button" type="submit">Save marks</button>
+            </form>
+          </section>
+
+          <section class="admin-records-card" aria-labelledby="attendance-form-heading">
+            <p class="admin-eyebrow">CLASS PARTICIPATION</p>
+            <h2 id="attendance-form-heading">Record attendance</h2>
+            <p class="admin-help">Saving the same subject and semester updates its totals.</p>
+            <form id="attendance-form">
+              <label for="attendance-subject">Subject</label>
+              <input id="attendance-subject" name="subject" maxlength="100" required />
+              <label for="attendance-semester">Semester</label>
+              <select id="attendance-semester" name="semester" required>
+                <option value="">Select semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+                <option value="9">Semester 9</option>
+                <option value="10">Semester 10</option>
+                <option value="11">Semester 11</option>
+                <option value="12">Semester 12</option>
+              </select>
+              <div class="admin-number-grid">
+                <div>
+                  <label for="classes-held">Classes held</label>
+                  <input id="classes-held" name="classesHeld" type="number" min="1" max="10000" step="1" required />
+                </div>
+                <div>
+                  <label for="classes-attended">Classes attended</label>
+                  <input id="classes-attended" name="classesAttended" type="number" min="0" max="10000" step="1" required />
+                </div>
+              </div>
+              <button class="admin-primary-button" type="submit">Save attendance</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="admin-records-card stored-records">
+          <p class="admin-eyebrow">STUDENT VIEW</p>
+          <h2>Saved records</h2>
+          <h3>Marks</h3>
+          <div id="admin-marks-table" class="admin-table-wrap"></div>
+          <h3>Attendance</h3>
+          <div id="admin-attendance-table" class="admin-table-wrap"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

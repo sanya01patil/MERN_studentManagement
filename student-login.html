@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Student Sign In | CampusDesk</title>
+    <link rel="stylesheet" href="/student-portal.css" />
+    <script src="/student-portal.js" defer></script>
+  </head>
+  <body class="student-portal-page">
+    <main class="student-auth-layout">
+      <a class="portal-brand" href="/" aria-label="CampusDesk home">
+        <span class="portal-brand-mark" aria-hidden="true">C</span>
+        <span>CampusDesk</span>
+      </a>
+
+      <section class="student-auth-card" aria-labelledby="student-login-heading">
+        <p class="portal-eyebrow">STUDENT PORTAL</p>
+        <h1 id="student-login-heading">Sign in to your profile</h1>
+        <p class="portal-muted">Use the email and password you chose during registration.</p>
+
+        <form id="student-login-form">
+          <label for="student-email">Email address</label>
+          <input
+            id="student-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+          />
+
+          <label for="student-password">Password</label>
+          <input
+            id="student-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+
+          <p id="student-login-message" class="portal-message" role="status" aria-live="polite"></p>
+          <button id="student-login-button" class="portal-button" type="submit">
+            Sign in
+          </button>
+        </form>
+
+        <p class="portal-footnote">
+          New student? <a href="/students/register">Sign up here</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>My Student Profile | CampusDesk</title>
+    <link rel="stylesheet" href="/student-portal.css" />
+    <script src="/student-portal.js" defer></script>
+  </head>
+  <body class="student-portal-page">
+    <header class="portal-header">
+      <a class="portal-brand" href="/" aria-label="CampusDesk home">
+        <span class="portal-brand-mark" aria-hidden="true">C</span>
+        <span>CampusDesk</span>
+      </a>
+      <button id="student-logout-button" class="portal-secondary-button" type="button">
+        Sign out
+      </button>
+    </header>
+
+    <main class="profile-layout">
+      <section id="profile-loading" class="profile-card" role="status">
+        Loading your profile...
+      </section>
+      <p id="profile-error" class="portal-message" role="alert" hidden></p>
+
+      <div id="student-profile-content" hidden>
+        <section class="profile-welcome">
+          <p class="portal-eyebrow">STUDENT PORTAL</p>
+          <h1>Welcome, <span id="profile-welcome-name"></span></h1>
+          <p class="portal-muted">
+            Your account shows only your own student record.
+          </p>
+        </section>
+
+        <section class="profile-card" aria-labelledby="personal-heading">
+          <div class="profile-card-heading">
+            <div>
+              <p class="portal-eyebrow">YOUR RECORD</p>
+              <h2 id="personal-heading">Personal profile</h2>
+            </div>
+            <span class="student-id-badge" id="profile-student-id"></span>
+          </div>
+
+          <dl class="profile-details">
+            <div>
+              <dt>Full name</dt>
+              <dd id="profile-full-name"></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd id="profile-email"></dd>
+            </div>
+            <div>
+              <dt>Date of birth</dt>
+              <dd id="profile-date-of-birth"></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd id="profile-phone"></dd>
+            </div>
+            <div class="profile-detail-wide">
+              <dt>Address</dt>
+              <dd id="profile-address"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="profile-card" aria-labelledby="academic-heading">
+          <p class="portal-eyebrow">YOUR STUDIES</p>
+          <h2 id="academic-heading">Academic details</h2>
+          <dl class="profile-details academic-details">
+            <div>
+              <dt>Course / program</dt>
+              <dd id="profile-course"></dd>
+            </div>
+            <div>
+              <dt>Current semester</dt>
+              <dd id="profile-semester"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="profile-card" aria-labelledby="marks-heading">
+          <p class="portal-eyebrow">ASSESSMENT RESULTS</p>
+          <h2 id="marks-heading">Marks</h2>
+          <p id="marks-empty" class="portal-muted empty-records" hidden>
+            No marks have been recorded yet.
+          </p>
+          <div id="marks-table-wrap" class="records-table-wrap" hidden></div>
+        </section>
+
+        <section class="profile-card" aria-labelledby="attendance-heading">
+          <p class="portal-eyebrow">CLASS PARTICIPATION</p>
+          <h2 id="attendance-heading">Attendance</h2>
+          <p id="attendance-empty" class="portal-muted empty-records" hidden>
+            No attendance has been recorded yet.
+          </p>
+          <div id="attendance-table-wrap" class="records-table-wrap" hidden></div>
+        </section>
+
+        <section class="profile-card" aria-labelledby="contact-heading">
+          <p class="portal-eyebrow">KEEP IT UP TO DATE</p>
+          <h2 id="contact-heading">Update contact details</h2>
+          <p class="portal-muted">
+            You can update your phone number and address. Academic, marks, and
+            attendance records are managed by the administrator.
+          </p>
+          <form id="contact-form" class="contact-form">
+            <div>
+              <label for="edit-phone">Phone number</label>
+              <input
+                id="edit-phone"
+                name="phone"
+                type="tel"
+                pattern="[0-9+\(\)\- ]{7,20}"
+                title="Use 7 to 20 digits, spaces, or + ( ) - characters."
+                required
+              />
+            </div>
+            <div>
+              <label for="edit-address">Address</label>
+              <textarea id="edit-address" name="address" rows="3" maxlength="300" required></textarea>
+            </div>
+            <p id="contact-message" class="portal-message" role="status" aria-live="polite"></p>
+            <button id="contact-save-button" class="portal-button" type="submit">
+              Save contact details
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

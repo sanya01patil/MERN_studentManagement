@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Welcome | CampusDesk</title>
+    <link rel="stylesheet" href="/home.css" />
+  </head>
+  <body class="home-page">
+    <main class="home-shell">
+      <a class="home-brand" href="/" aria-label="CampusDesk home">
+        <span class="home-brand-mark" aria-hidden="true">C</span>
+        <span>CampusDesk</span>
+      </a>
+
+      <section class="home-intro" aria-labelledby="home-heading">
+        <p class="home-eyebrow">STUDENT MANAGEMENT SYSTEM</p>
+        <h1 id="home-heading">Welcome to CampusDesk</h1>
+        <p>Choose your portal to continue.</p>
+      </section>
+
+      <section class="portal-choice-grid" aria-label="Choose a portal">
+        <a class="portal-choice-card" href="/admin/login">
+          <span class="portal-choice-icon admin-icon" aria-hidden="true">A</span>
+          <span class="portal-choice-label">ADMIN PORTAL</span>
+          <span class="portal-choice-title">Administrator</span>
+          <span class="portal-choice-description">
+            Sign in to manage student records, marks, and attendance.
+          </span>
+          <span class="portal-choice-action">Continue to admin sign in <span aria-hidden="true">&gt;</span></span>
+        </a>
+
+        <a class="portal-choice-card" href="/students/login">
+          <span class="portal-choice-icon student-icon" aria-hidden="true">S</span>
+          <span class="portal-choice-label">STUDENT PORTAL</span>
+          <span class="portal-choice-title">Student</span>
+          <span class="portal-choice-description">
+            Sign in to view your profile, academic details, marks, and attendance.
+          </span>
+          <span class="portal-choice-action">Continue to student sign in <span aria-hidden="true">&gt;</span></span>
+        </a>
+      </section>
+
+      <footer class="home-footer">
+        Admin accounts are provisioned by the system administrator. New students can
+        create an account from the student sign-in page.
+      </footer>
+    </main>
+  </body>
+</html>
